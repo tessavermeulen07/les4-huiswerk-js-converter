@@ -1,4 +1,5 @@
-import { createProduct, applyDiscount, getExpensiveProducts, formatPrice, rateProduct, CATEGORIES } from '../src/products';
+import { createProduct, applyDiscount, getExpensiveProducts, formatPrice, rateProduct } from '../src/products';
+import type { Category } from '../src/products';
 
 interface Product {
   id: string;
@@ -25,7 +26,7 @@ describe('Product Management', () => {
 
   test('createProduct throws error for invalid category', () => {
     expect(() => {
-      createProduct('Mystery Item', 99.99, 'invalid-category', 'Unknown');
+      createProduct('Mystery Item', 99.99, 'invalid-category' as Category, 'Unknown');
     }).toThrow('Invalid category: invalid-category');
   });
 

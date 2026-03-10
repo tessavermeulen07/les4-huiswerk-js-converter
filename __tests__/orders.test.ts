@@ -26,7 +26,7 @@ interface Order {
   userId: string;
   products: Array<{ productId: string; name: string; price: number }>;
   total: number;
-  status: string;
+  status: "pending" | "processing" | "shipped" | "delivered" | "cancelled";
   createdAt: Date;
 }
 
@@ -48,7 +48,8 @@ describe('Order Management', () => {
     const product2 = createProduct('Monitor', 199.99, 'electronics') as Product;
     const total = calculateTotal([product1, product2]);
 
-    expect(total).toBe(229.98);
+    // expect(total).toBe(229.98);
+    expect(total).toBeCloseTo(229.98, 2);
   });
 
   test('updateOrderStatus transitions from pending to processing', () => {

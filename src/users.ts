@@ -1,6 +1,6 @@
 // User Management
 
-interface User {
+export interface User {
   id: string;
   name: string;
   email: string;
@@ -9,7 +9,7 @@ interface User {
   createdAt: Date;
 }
 
-function createUser(name: string, email: string, age: number): User {
+export function createUser(name: string, email: string, age: number): User {
   return {
     id: Math.random().toString(36).substr(2, 9),
     name,
@@ -20,20 +20,19 @@ function createUser(name: string, email: string, age: number): User {
   };
 }
 
-function findUserByEmail(users: User[], email: string): User | null {
+export function findUserByEmail(users: User[], email: string): User | null {
   return users.find(user => user.email === email) || null;
 }
 
-function updateUser(user: User, updates) {
+export function updateUser(user: User, updates: Partial<User>): User {
   return { ...user, ...updates };
 }
 
-function filterActiveUsers(users) {
+export function filterActiveUsers(users: User[]): User[] {
   return users.filter(user => user.isActive);
 }
 
-function deactivateUser(user) {
+export function deactivateUser(user: User): User {
   return { ...user, isActive: false };
 }
 
-module.exports = { createUser, findUserByEmail, updateUser, filterActiveUsers, deactivateUser };
