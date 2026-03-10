@@ -1,6 +1,20 @@
 // Order Management
 
-function createOrder(user, products) {
+import type { User } from "./users";
+import type { Product } from "./products";
+
+type OrderStatus = "pending" | "processing" | "shipped" | "delivered" | "cancelled";
+
+interface Order {
+  id: string;
+  userId: string;
+  products: Array<{ productId: string; name: string; price: number }>;
+  total: number;
+  status: OrderStatus;
+  createdAt: Date;
+}
+
+export function createOrder(user: User, products: Product[]): Order {
   return {
     id: Math.random().toString(36).substr(2, 9),
     userId: user.id,
@@ -11,12 +25,12 @@ function createOrder(user, products) {
   };
 }
 
-function calculateTotal(products) {
+export function calculateTotal(products: Product[]): number {
   return products.reduce((sum, product) => sum + product.price, 0);
 }
 
-function updateOrderStatus(order, newStatus) {
-  const validTransitions = {
+export function updateOrderStatus(order: Order, newStatus: OrderStatus): Order {
+  const validTransitions: Record<OrderStatus, OrderStatus[]> = {
     pending: ["processing", "cancelled"],
     processing: ["shipped", "cancelled"],
     shipped: ["delivered"],
@@ -31,12 +45,11 @@ function updateOrderStatus(order, newStatus) {
   return { ...order, status: newStatus };
 }
 
-function getOrdersByUser(orders, userId) {
+export function getOrdersByUser(orders: Order[], userId: string) {
   return orders.filter(order => order.userId === userId);
 }
 
-function getOrdersByStatus(orders, status) {
+export function getOrdersByStatus(orders: Order[], status: OrderStatus) {
   return orders.filter(order => order.status === status);
 }
 
-module.exports = { createOrder, calculateTotal, updateOrderStatus, getOrdersByUser, getOrdersByStatus };
